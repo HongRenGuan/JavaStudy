@@ -1,0 +1,39 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    # 链接四要素
+    # 数据库的链接地址
+    url: jdbc:mysql://localhost:3306/qk?serverTimezone=Asia/Shanghai
+    # 数据库的用户名
+    username: root
+    # 数据库的密码
+    password: 123456
+    # 数据驱动 jar 的种类
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# 设置 mybatis-plus 的配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启驼峰
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      # 配置 id 生成策略
+      id-type: auto
+  mapper-locations: classpath*:mapper/*.xml
+
+# 配置 oss 的动态变化参数
+ali:
+  oss:
+    endpoint: https://oss-cn-shenzhen.aliyuncs.com
+    bucketName: hrg-java1
+    region: cn-shenzhen
+    hobby:
+      - 唱
+      - 跳
+      - rap
+      - 篮球
+jwt:
+  secret: ithrg

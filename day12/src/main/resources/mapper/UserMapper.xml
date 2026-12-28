@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ithrg.mapper.UserMapper">
+
+    <resultMap id="user_dept_rm" type="cn.ithrg.pojo.User" autoMapping="true">
+        <id column="id" property="id"></id>
+        <association property="dept" javaType="cn.ithrg.pojo.Dept" autoMapping="true">
+            <id column="dept_id" property="id"></id>
+            <result column="dept_name" property="name"></result>
+            <result column="dept_status" property="status"></result>
+            <result column="dept_create_time" property="createTime"></result>
+            <result column="dept_update_time" property="updateTime"></result>
+        </association><!-- association 告知是一个对象，常用于一对一-->
+    </resultMap>
+
+    <select id="findAll" resultMap="user_dept_rm"><!--一对一-->
+        select *,
+            dept.id as dept_id,
+            dept.name as dept_name,
+            dept.status as dept_status,
+            dept.create_time as dept_create_time,
+            dept.update_time as dept_update_time
+
+        from user
+        left join dept on user.dept_id = dept.id
+
+    </select>
+
+</mapper>
